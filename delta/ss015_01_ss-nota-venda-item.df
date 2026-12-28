@@ -1,0 +1,41 @@
+ADD TABLE "cst_cfop_natur"
+  AREA "Dados"
+  LABEL "Extensão CFOP Naturezas Operaç"
+  DESCRIPTION "Cfop Natureza"
+  DUMP-NAME "cst0163"
+
+ADD FIELD "cod-cfop" OF "cst_cfop_natur" AS character 
+  DESCRIPTION "Código Fiscal de Operações e Prestações a partir de 01/01/2003."
+  FORMAT "x(10)"
+  INITIAL ""
+  LABEL "CFOP"
+  LABEL-SA "R5"
+  POSITION 2
+  MAX-WIDTH 20
+  VIEW-AS ""
+  COLUMN-LABEL "CFOP"
+  COLUMN-LABEL-SA "L10"
+  HELP "Código Fiscal de Operações e Prestações a partir de 01/01/2003."
+  ORDER 10
+  MANDATORY
+
+ADD FIELD "origem" OF "cst_cfop_natur" AS integer 
+  FORMAT "9"
+  INITIAL "0"
+  LABEL "Origem"
+  POSITION 3
+  MAX-WIDTH 4
+  COLUMN-LABEL "Origem"
+  ORDER 20
+
+ADD INDEX "pk_cod_cfop" ON "cst_cfop_natur" 
+  AREA "Indices"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "cod-cfop" ASCENDING 
+
+.
+PSC
+cpstream=ISO8859-1
+.
+0000000831

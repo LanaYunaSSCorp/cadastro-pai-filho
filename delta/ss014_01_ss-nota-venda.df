@@ -1,0 +1,210 @@
+ADD TABLE "cst-visoes"
+  AREA "Schema Area"
+  LABEL "cst-visoes"
+  DUMP-NAME "cst-visoes"
+
+ADD FIELD "nome-visao" OF "cst-visoes" AS character 
+  FORMAT "x(12)"
+  INITIAL ""
+  LABEL "Nome Visão"
+  POSITION 2
+  MAX-WIDTH 24
+  COLUMN-LABEL "Nome"
+  ORDER 10
+
+ADD FIELD "log-padrao" OF "cst-visoes" AS logical 
+  FORMAT "yes/no"
+  INITIAL "no"
+  LABEL "Default"
+  POSITION 3
+  MAX-WIDTH 1
+  COLUMN-LABEL "Default"
+  ORDER 20
+
+ADD FIELD "usuario" OF "cst-visoes" AS character 
+  FORMAT "x(12)"
+  INITIAL ""
+  LABEL "Usuário"
+  POSITION 4
+  MAX-WIDTH 24
+  COLUMN-LABEL "Usuário"
+  ORDER 30
+
+ADD FIELD "data" OF "cst-visoes" AS date 
+  FORMAT "99/99/9999"
+  INITIAL ?
+  LABEL "Criação"
+  POSITION 5
+  MAX-WIDTH 4
+  COLUMN-LABEL "Criação"
+  ORDER 40
+
+ADD FIELD "char-1" OF "cst-visoes" AS character 
+  FORMAT "x(2000)"
+  INITIAL ""
+  LABEL "char-1"
+  POSITION 6
+  MAX-WIDTH 4000
+  COLUMN-LABEL "char-1"
+  ORDER 50
+
+ADD FIELD "char-2" OF "cst-visoes" AS character 
+  FORMAT "x(2000)"
+  INITIAL ""
+  LABEL "char-2"
+  POSITION 7
+  MAX-WIDTH 4000
+  COLUMN-LABEL "char-2"
+  ORDER 60
+
+ADD FIELD "data-1" OF "cst-visoes" AS date 
+  FORMAT "99/99/9999"
+  INITIAL ?
+  LABEL "data-1"
+  POSITION 8
+  MAX-WIDTH 4
+  COLUMN-LABEL "data-1"
+  ORDER 70
+
+ADD FIELD "data-2" OF "cst-visoes" AS date 
+  FORMAT "99/99/9999"
+  INITIAL ?
+  LABEL "data-2"
+  POSITION 9
+  MAX-WIDTH 4
+  COLUMN-LABEL "data-2"
+  ORDER 80
+
+ADD FIELD "dec-1" OF "cst-visoes" AS decimal 
+  FORMAT "->>>,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "dec-1"
+  POSITION 10
+  MAX-WIDTH 15
+  COLUMN-LABEL "dec-1"
+  ORDER 90
+
+ADD FIELD "dec-2" OF "cst-visoes" AS decimal 
+  FORMAT "->>>,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "dec-2"
+  POSITION 11
+  MAX-WIDTH 15
+  COLUMN-LABEL "dec-2"
+  ORDER 100
+
+ADD FIELD "int-1" OF "cst-visoes" AS integer 
+  FORMAT "->>>,>>>,>>9"
+  INITIAL "0"
+  LABEL "int-1"
+  POSITION 12
+  MAX-WIDTH 4
+  COLUMN-LABEL "int-1"
+  ORDER 110
+
+ADD FIELD "int-2" OF "cst-visoes" AS integer 
+  FORMAT ">>>,>>>,>>9"
+  INITIAL "0"
+  LABEL "int-2"
+  POSITION 13
+  MAX-WIDTH 4
+  COLUMN-LABEL "int-2"
+  ORDER 120
+
+ADD FIELD "log-1" OF "cst-visoes" AS logical 
+  FORMAT "Sim/Não"
+  INITIAL "no"
+  LABEL "log-1"
+  POSITION 14
+  MAX-WIDTH 1
+  VIEW-AS "view-as toggle-box"
+  COLUMN-LABEL "log-1"
+  ORDER 130
+
+ADD FIELD "log-2" OF "cst-visoes" AS logical 
+  FORMAT "Sim/Não"
+  INITIAL "no"
+  LABEL "log-2"
+  POSITION 15
+  MAX-WIDTH 1
+  VIEW-AS "view-as toggle-box"
+  COLUMN-LABEL "log-2"
+  ORDER 140
+
+ADD INDEX "id" ON "cst-visoes" 
+  AREA "Schema Area"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "nome-visao" ASCENDING 
+
+ADD TABLE "ss-nota-venda"
+  AREA "Dados"
+  LABEL "ss-nota-venda"
+  DUMP-NAME "ss014"
+
+ADD FIELD "nr-nota" OF "ss-nota-venda" AS integer 
+  FORMAT "99"
+  INITIAL "0"
+  LABEL "Nota"
+  POSITION 2
+  MAX-WIDTH 4
+  COLUMN-LABEL "Nota"
+  ORDER 10
+
+ADD FIELD "id-cliente-emit" OF "ss-nota-venda" AS integer 
+  FORMAT "99"
+  INITIAL "0"
+  LABEL "Emitente"
+  POSITION 3
+  MAX-WIDTH 4
+  COLUMN-LABEL "Emitente"
+  ORDER 20
+
+ADD FIELD "id-cliente-dest" OF "ss-nota-venda" AS integer 
+  FORMAT "99"
+  INITIAL "0"
+  LABEL "Destinatario"
+  POSITION 4
+  MAX-WIDTH 4
+  COLUMN-LABEL "Destinatario"
+  ORDER 30
+
+ADD FIELD "id-vendedor" OF "ss-nota-venda" AS integer 
+  FORMAT "99"
+  INITIAL "0"
+  LABEL "Vendedor"
+  POSITION 5
+  MAX-WIDTH 4
+  COLUMN-LABEL "Vendedor"
+  ORDER 40
+
+ADD FIELD "dt-nota" OF "ss-nota-venda" AS date 
+  FORMAT "99/99/9999"
+  INITIAL ?
+  LABEL "Data Nota"
+  POSITION 6
+  MAX-WIDTH 4
+  COLUMN-LABEL "Data Nota"
+  ORDER 50
+
+ADD FIELD "vl-total" OF "ss-nota-venda" AS decimal 
+  FORMAT ">>>,>>>,>>9.9999"
+  INITIAL "0"
+  LABEL "Valor Total"
+  POSITION 7
+  MAX-WIDTH 17
+  COLUMN-LABEL "Valor Total"
+  DECIMALS 10
+  ORDER 60
+
+ADD INDEX "idx-key" ON "ss-nota-venda" 
+  AREA "Indices"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "nr-nota" ASCENDING 
+
+.
+PSC
+cpstream=ISO8859-1
+.
+0000003988
