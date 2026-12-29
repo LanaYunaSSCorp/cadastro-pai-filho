@@ -171,7 +171,7 @@ IF p-type = "Create":U OR p-type = "Update":U THEN DO:
             INPUT "Verificar no programa cscd_venda":U)
             .
     END.
-END.  */
+END.  
 
 /*Relacionamentos com filhos*/
 IF p-type = "Delete":U THEN DO:

@@ -36,7 +36,7 @@ CREATE WIDGET-POOL.
 &SCOPED-DEFINE DBOParent            ss-nota-venda
 &SCOPED-DEFINE DBOTable             ss-nota-venda-item
 &SCOPED-DEFINE DBOTempTable         tt-{&DBOTable}
-&SCOPED-DEFINE DBOProgram           cdbo/boss008.p
+&SCOPED-DEFINE DBOProgram           bo/boss008.p
 
 &SCOPED-DEFINE WinSon               YES
 
@@ -339,8 +339,6 @@ END.
 &ANALYZE-RESUME
 
 
-&Scoped-define SELF-NAME f-desc-produto
-&Scoped-define SELF-NAME tt-ss-nota-venda-item.id-produto
 &UNDEFINE SELF-NAME
 
 &ANALYZE-SUSPEND _UIB-CODE-BLOCK _CUSTOM _MAIN-BLOCK wWindow 
@@ -400,7 +398,6 @@ IF AVAIL {&DBOParent} THEN DO:
                 STRING({&DBOParent}.nr-nota) .
 END.
 ASSIGN
-    {&DBOTempTable}.nr-nota:SENSITIVE IN FRAME fPage0 = NO
     {&DBOTempTable}.vl-total:SENSITIVE IN FRAME fPage0 = NO
     .
 RETURN "OK":U .

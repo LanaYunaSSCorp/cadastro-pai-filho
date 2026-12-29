@@ -21,7 +21,7 @@ DEFINE TEMP-TABLE tt-ss-nota-venda NO-UNDO LIKE ss-nota-venda
 
 &ANALYZE-SUSPEND _UIB-CODE-BLOCK _CUSTOM _DEFINITIONS wWindow 
 /*
-Author: JRA
+Author: Lana - SSCorp
 Template Name: WWIN_MAINTENANCE_DBO
 Template Library: CSTDDK
 Template Version: 1.01
@@ -35,7 +35,7 @@ CREATE WIDGET-POOL.
 
 &SCOPED-DEFINE DBOTable             ss-nota-venda
 &SCOPED-DEFINE DBOTempTable         tt-{&DBOTable}
-&SCOPED-DEFINE DBOProgram           cstbo/boss007.p
+&SCOPED-DEFINE DBOProgram           bo/boss007.p
 &SCOPED-DEFINE DBOSharedRowid       gr-{&DBOTable}
 
 &SCOPED-DEFINE Folder               NO
@@ -45,7 +45,7 @@ CREATE WIDGET-POOL.
 &SCOPED-DEFINE WinNavigation        YES
 &SCOPED-DEFINE WinGoTo              YES
 &SCOPED-DEFINE WinSearch            YES
-&SCOPED-DEFINE ProgramZoom          cstzoom/z01lyo001.w
+&SCOPED-DEFINE ProgramZoom          zoom/z01lyo001.w
 
 &SCOPED-DEFINE WinAddBtn            YES
 &SCOPED-DEFINE WinCopyBtn           YES
@@ -67,13 +67,13 @@ CREATE WIDGET-POOL.
                                     {&DBOTempTable}.id-vendedor ~
                                     {&DBOTempTable}.dt-nota ~
                                     {&DBOTempTable}.vl-total ~
-                                    f-desc-emit f-desc-dest f-desc-vend   
+                                    f-desc-emit f-desc-dest f-desc-vend  
                                     
 &SCOPED-DEFINE page1EnableWidgets   brTable1 btAddPage1
 &SCOPED-DEFINE page1DisplayFields       
 
 &SCOPED-DEFINE page1DBOTable        ss-nota-venda-item
-&SCOPED-DEFINE page1SonProgram      cstp/cscdlyo001a.w
+&SCOPED-DEFINE page1SonProgram      tp/cscdlyo001a.w
 
 /**/
 
@@ -113,8 +113,8 @@ DEF VAR h-son   AS HANDLE NO-UNDO .
 &Scoped-define FIELDS-IN-QUERY-brTable1 {&page1DBOTable}.nr-nota {&page1DBOTable}.id-produto fnDescProduto({&page1DBOTable}.id-produto) {&page1DBOTable}.qt-produto {&page1DBOTable}.vl-unitario {&page1DBOTable}.vl-total   
 &Scoped-define ENABLED-FIELDS-IN-QUERY-brTable1   
 &Scoped-define SELF-NAME brTable1
-&Scoped-define QUERY-STRING-brTable1 FOR EACH {&page1DBOTable} NO-LOCK OF {&DBOTempTable}     INDEXED-REPOSITION
-&Scoped-define OPEN-QUERY-brTable1 OPEN QUERY {&SELF-NAME}     FOR EACH {&page1DBOTable} NO-LOCK OF {&DBOTempTable}     INDEXED-REPOSITION.
+&Scoped-define QUERY-STRING-brTable1 FOR EACH {&page1DBOTable} NO-LOCK OF {&DBOTempTable}
+&Scoped-define OPEN-QUERY-brTable1 OPEN QUERY {&SELF-NAME}     FOR EACH {&page1DBOTable} NO-LOCK OF {&DBOTempTable}     .
 &Scoped-define TABLES-IN-QUERY-brTable1 {&page1DBOTable}
 &Scoped-define FIRST-TABLE-IN-QUERY-brTable1 {&page1DBOTable}
 
@@ -150,7 +150,7 @@ tt-ss-nota-venda.dt-nota
 /* ************************  Function Prototypes ********************** */
 
 &ANALYZE-SUSPEND _UIB-CODE-BLOCK _FUNCTION-FORWARD fnDescProduto wWindow 
-FUNCTION fnDescProduto RETURNS CHARACTER
+FUNCTION fnDescProduto RETURNS CHAR
     (INPUT pIdProduto AS INT)
      FORWARD.
 
@@ -343,7 +343,7 @@ DEFINE BROWSE brTable1
   QUERY brTable1 DISPLAY
       {&page1DBOTable}.nr-nota
       {&page1DBOTable}.id-produto
-      fnDescProduto({&page1DBOTable}.id-produto) COLUMN-LABEL "Descri‡Æo" WIDTH 30 
+      fnDescProduto({&page1DBOTable}.id-produto) COLUMN-LABEL "Descri‡Æo" WIDTH 30
       {&page1DBOTable}.qt-produto
       {&page1DBOTable}.vl-unitario
       {&page1DBOTable}.vl-total
@@ -455,7 +455,7 @@ IF SESSION:DISPLAY-TYPE = "GUI":U THEN
   CREATE WINDOW wWindow ASSIGN
          HIDDEN             = YES
          TITLE              = "wWindow"
-         HEIGHT             = 17.04
+         HEIGHT             = 17.08
          WIDTH              = 90
          MAX-HEIGHT         = 320
          MAX-WIDTH          = 320
@@ -512,7 +512,7 @@ THEN wWindow:HIDDEN = yes.
      _START_FREEFORM
 OPEN QUERY {&SELF-NAME}
     FOR EACH {&page1DBOTable} NO-LOCK OF {&DBOTempTable}
-    INDEXED-REPOSITION.
+    .
      _END_FREEFORM
      _Query            is NOT OPENED
 */  /* BROWSE brTable1 */
@@ -957,6 +957,9 @@ PROCEDURE afterDisplayFields :
   Parameters:  <none>
   Notes:       
 ------------------------------------------------------------------------------*/
+
+RUN initializeQuery. // Executa open query apos carregar os campos e a tabela principal
+
 APPLY "LEAVE":U TO {&DBOTempTable}.id-cliente-emit IN FRAME fPage0 .
 APPLY "LEAVE":U TO {&DBOTempTable}.id-cliente-dest IN FRAME fPage0 .
 APPLY "LEAVE":U TO {&DBOTempTable}.id-vendedor IN FRAME fPage0 .
@@ -978,7 +981,6 @@ IF lNewRecord THEN DO:
     ASSIGN {&DBOTempTable}.nr-nota:SCREEN-VALUE IN FRAME fPage0 = "0" .      
 END.
 ASSIGN 
-    {&DBOTempTable}.nr-nota:SENSITIVE  IN FRAME fPage0 = NO
     {&DBOTempTable}.vl-total:SENSITIVE IN FRAME fPage0 = NO
     .
 
@@ -1023,6 +1025,21 @@ END PROCEDURE.
 /* _UIB-CODE-BLOCK-END */
 &ANALYZE-RESUME
 
+&ANALYZE-SUSPEND _UIB-CODE-BLOCK _PROCEDURE initializeQuery wWindow 
+PROCEDURE initializeQuery :
+/*------------------------------------------------------------------------------
+  Purpose:     
+  Parameters:  <none>
+  Notes:       
+------------------------------------------------------------------------------*/
+
+{&OPEN-QUERY-brTable1}
+
+END PROCEDURE.
+
+/* _UIB-CODE-BLOCK-END */
+&ANALYZE-RESUME
+
 &ANALYZE-SUSPEND _UIB-CODE-BLOCK _PROCEDURE state-changed wWindow 
 PROCEDURE state-changed :
 /*:T -----------------------------------------------------------
@@ -1050,7 +1067,7 @@ END PROCEDURE.
 /* ************************  Function Implementations ***************** */
 
 &ANALYZE-SUSPEND _UIB-CODE-BLOCK _FUNCTION fnDescProduto wWindow 
-FUNCTION fnDescProduto RETURNS CHARACTER
+FUNCTION fnDescProduto RETURNS CHAR
     (INPUT pIdProduto AS INT)
     :
 
